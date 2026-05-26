@@ -1,0 +1,53 @@
+{% extends 'diagnostico/base.html' %}
+
+{% block title %}¡Problema Encontrado! - Auxilio PC{% endblock %}
+
+{% block content %}
+<div class="min-h-screen p-6 md:p-12">
+    <div class="max-w-3xl mx-auto">
+        <header class="text-center mb-12">
+            <div class="inline-block px-4 py-1.5 bg-[var(--accent)] opacity-20 text-[var(--text)] rounded-full text-sm font-bold mb-4">
+                ✅ Análisis completado
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black tracking-tight">¡Encontramos la falla!</h1>
+        </header>
+
+        <div class="space-y-6">
+            {% if fallas %}
+                {% for falla in fallas %}
+                <div class="bg-[var(--card)] border border-slate-200 dark:border-slate-700 rounded-3xl p-8 md:p-10 shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-[var(--accent)]"></div>
+                    
+                    <h2 class="text-3xl font-bold mb-6 text-[var(--accent)]">{{ falla.nombre_ui }}</h2>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-xs font-black opacity-60 dark:opacity-80 uppercase tracking-widest mb-3 text-[var(--text)]">¿Qué está pasando?</h3>
+                            <p class="text-lg leading-relaxed text-[var(--text)] font-medium">{{ falla.explicacion }}</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-[var(--accent)]/10 border border-[var(--accent)]/30">
+                            <h3 class="text-xs font-bold text-[var(--accent)] uppercase tracking-widest mb-3">Pasos para arreglarlo:</h3>
+                            <p class="text-[var(--text)] font-black text-xl leading-relaxed">{{ falla.solucion }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="bg-[var(--card)] border border-slate-200 dark:border-slate-700 rounded-3xl p-12 text-center shadow-lg">
+                    <p class="text-2xl font-bold opacity-50">No pudimos estar seguros de la falla.</p>
+                    <p class="opacity-60 mt-2 text-lg">Parece que los síntomas son un poco extraños. Intenta reiniciar el asistente.</p>
+                </div>
+            {% endif %}
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
+                <a href="{% url 'landing' %}" class="w-full sm:w-auto px-8 py-4 bg-slate-200 dark:bg-slate-800 font-bold rounded-2xl hover:opacity-80 transition-all text-center">
+                    VOLVER AL INICIO
+                </a>
+                <a href="{% url 'historial' %}" class="w-full sm:w-auto px-8 py-4 bg-[var(--accent)] text-white dark:text-[#1a1817] font-bold rounded-2xl transition-all text-center shadow-lg">
+                    VER MIS REPORTES
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
